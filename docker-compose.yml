@@ -1,0 +1,65 @@
+# Test local de l'image de prod : docker compose up --build  →  http://localhost:8080
+# (copie de la prod, avec build local, port exposé et mots de passe de test)
+x-app-env: &app-env
+  APP_NAME: "Trans Era Legend"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: "http://localhost:8080"
+  APP_KEY: "${APP_KEY:?Lance avec APP_KEY=base64:... (php artisan key:generate --show)}"
+  LOG_CHANNEL: stderr
+  CACHE_DRIVER: file
+  SESSION_DRIVER: file
+  QUEUE_CONNECTION: sync
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_DATABASE: transera
+  DB_USERNAME: transera
+  DB_PASSWORD: local-test-only
+  GOOGLE_PLACES_API_KEY: "${GOOGLE_PLACES_API_KEY:-}"
+  GOOGLE_PLACE_ID: "${GOOGLE_PLACE_ID:-}"
+
+services:
+  app:
+    build: { context: ., dockerfile: Dockerfile, target: app }
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+
+  nginx:
+    build: { context: ., dockerfile: Dockerfile, target: nginx }
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on: [app]
+    networks: [backend]
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: transera
+      MYSQL_USER: transera
+      MYSQL_PASSWORD: local-test-only
+      MYSQL_ROOT_PASSWORD: local-test-root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [backend]
+
+volumes:
+  app_storage:
+  db_data:
+
+networks:
+  backend:

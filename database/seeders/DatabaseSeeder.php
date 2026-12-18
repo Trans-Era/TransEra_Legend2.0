@@ -18,10 +18,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Idempotent : en production, ce seeder est lancé à chaque démarrage du
+        // conteneur. Il ne remplit le catalogue que si la base est vide.
+        // (forceCreate plutôt que les factories : Faker n'est pas installé en prod.)
+        if (Car::query()->exists()) {
+            return;
+        }
+
         // Création des modèles
         $modeles = ['Mustang 5.0', 'Corvette C7', 'Firebird GTA'];
         foreach ($modeles as $modele) {
-            Modele::factory()->create([
+            Modele::forceCreate([
                 'name' => $modele
             ]);
         }
@@ -32,7 +39,7 @@ class DatabaseSeeder extends Seeder
             ['name' =>'Pontiac', 'year' =>'1926', 'icon' =>'img/brand/logofi.webp']
         ];
         foreach ($brands as $brand) {
-            Brand::factory()->create($brand);
+            Brand::forceCreate($brand);
         }
 
         $types = [
@@ -41,7 +48,7 @@ class DatabaseSeeder extends Seeder
             ['name' =>'Old Car', 'description' =>'Voiture ancienne de renommée']
         ];
         foreach ($types as $type) {
-            Type::factory()->create($type);
+            Type::forceCreate($type);
         }
 
         $cars = [
@@ -89,7 +96,7 @@ class DatabaseSeeder extends Seeder
             'slug' => 'pontiac-firebird-transam-gta',
         ]];
         foreach ($cars as $carData) {
-            $car = Car::factory()->create($carData);
+            $car = Car::forceCreate($carData);
         }
 
         $descriptions = [
@@ -292,7 +299,7 @@ class DatabaseSeeder extends Seeder
             ]
         ];
         foreach ($descriptions as $descriptionData) {
-            Description::factory()->create(array_merge($descriptionData));
+            Description::forceCreate(array_merge($descriptionData));
         }
 
         // Création des photos pour chaque voiture
@@ -348,7 +355,7 @@ class DatabaseSeeder extends Seeder
             ]
         ];
         foreach ($photos as $photoData) {
-            Photo::factory()->create(array_merge($photoData));
+            Photo::forceCreate(array_merge($photoData));
         }
     }
 }

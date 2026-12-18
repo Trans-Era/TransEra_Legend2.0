@@ -1,0 +1,72 @@
+name: Deploy Trans Era Legend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push app (PHP-FPM)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: app
+          push: true
+          tags: ghcr.io/trans-era/transera-app:latest
+          cache-from: type=gha,scope=transera-app
+          cache-to: type=gha,mode=max,scope=transera-app
+
+      - name: Build and push nginx
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: nginx
+          push: true
+          tags: ghcr.io/trans-era/transera-nginx:latest
+          cache-from: type=gha,scope=transera-nginx
+          cache-to: type=gha,mode=max,scope=transera-nginx
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build-push
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Hostinger VPS
+        uses: hostinger/deploy-on-vps@v2
+        with:
+          api-key: ${{ secrets.HOSTINGER_API_KEY }}
+          virtual-machine: ${{ vars.HOSTINGER_VM_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          project-name: transera
+          docker-compose-path: docker-compose.prod.yml
+          environment-variables: |
+            APP_KEY=${{ secrets.APP_KEY }}
+            APP_URL=https://transera-legend.com
+            DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+            DB_ROOT_PASSWORD=${{ secrets.DB_ROOT_PASSWORD }}
+            GOOGLE_PLACES_API_KEY=${{ secrets.GOOGLE_PLACES_API_KEY }}
+            GOOGLE_PLACE_ID=${{ vars.GOOGLE_PLACE_ID }}

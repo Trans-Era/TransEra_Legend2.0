@@ -1,0 +1,77 @@
+# Utilisé par GitHub Actions (hostinger/deploy-on-vps) : images pré-buildées sur GHCR.
+x-app-env: &app-env
+  APP_NAME: "Trans Era Legend"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: ${APP_URL}
+  APP_KEY: ${APP_KEY}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: error
+  CACHE_DRIVER: file
+  SESSION_DRIVER: file
+  SESSION_SECURE_COOKIE: "true"
+  QUEUE_CONNECTION: sync
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_DATABASE: transera
+  DB_USERNAME: transera
+  DB_PASSWORD: ${DB_PASSWORD}
+  GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+  GOOGLE_PLACE_ID: ${GOOGLE_PLACE_ID:-}
+  GOOGLE_PLACES_CACHE_MINUTES: "180"
+
+services:
+  app:
+    image: ghcr.io/trans-era/transera-app:latest
+    pull_policy: always
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+
+  nginx:
+    image: ghcr.io/trans-era/transera-nginx:latest
+    pull_policy: always
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.transera.rule=Host(`transera-legend.com`) || Host(`www.transera-legend.com`)"
+      - "traefik.http.routers.transera.entrypoints=websecure"
+      - "traefik.http.routers.transera.tls.certresolver=letsencrypt"
+      - "traefik.http.services.transera.loadbalancer.server.port=80"
+    depends_on:
+      - app
+    networks:
+      - backend
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: transera
+      MYSQL_USER: transera
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - backend
+
+volumes:
+  app_storage:
+  db_data:
+
+networks:
+  backend:
