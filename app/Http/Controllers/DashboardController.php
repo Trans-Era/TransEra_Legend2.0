@@ -2,29 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Car;
-use App\Models\Brand;
-use App\Models\Reservation;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    public function __contruct()
-    { 
-        $this->middleware('auth');
-    }
-
-    public function __invoke(): View
+    /**
+     * Tableau de bord (protégé par le middleware "auth" dans routes/web.php).
+     */
+    public function __invoke(Request $request): View
     {
-        $user = Auth::user();
+        $user = $request->user();
 
-        $lastReservation = $user ? $user->getLastReservation() : null;
-        $penultimateReservation = $user ? $user->getLastReservation() : null;
-        
         return view('dashboard.home.index', [
-            'lastReservation' => $lastReservation,
-            'penultimateReservation' => $penultimateReservation
+            'lastReservation' => $user->getLastReservation(),
+            'penultimateReservation' => $user->getPenultimateReservation(),
         ]);
     }
 }

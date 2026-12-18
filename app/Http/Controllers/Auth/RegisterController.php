@@ -3,57 +3,41 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Provider\RouteServiceProviders;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Foundation\Auth\RegisterUsers;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\View\View;
-use Illuminate\Http\Request;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-
-    public function __construct()
-    {
-        $this->middleware('guest');
-    }
-
-    public function createUser(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'email'=> ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password'=> ['required', 'string', 'min:8']
-        ]);
-
-        // Si la validation échoue, redirigez avec les erreurs
-        if ($validator->fails()) {
-            return redirect()->route('register.index')
-                            ->withErrors($validator)
-                            ->withInput()
-                            ->with('error','Veuillez vérifier les champs et réessayer.');
-
-        }
-
-        // Si la validation réussit, appelez la fonction createUser pour créer un nouvel utilisateur
-        $user = User::create([
-            'name' => '',
-            'birth' => '',
-            'adress' => '',
-            'email' => $request['email'],
-            'password' => Hash::make($request['password']),
-            'cgu' => 'accepted'
-        ]);
-
-        Auth::login($user);
-
-        // Vous pouvez ensuite rediriger l'utilisateur vers une autre page ou afficher un message de succès
-        return redirect()->route('dashboard.index')->with('success', 'Votre compte a été créé avec succès !');
-    }
-
-    public function index(): View
+    /**
+     * Formulaire d'inscription.
+     */
+    public function create(): View
     {
         return view('auth.register.index');
+    }
+
+    /**
+     * Création du compte. Le mot de passe est haché par le cast "hashed"
+     * du modèle User. La date d'acceptation des CGU est conservée.
+     */
+    public function store(RegisterRequest $request): RedirectResponse
+    {
+        $user = User::create([
+            'email' => $request->validated('email'),
+            'password' => $request->validated('password'),
+        ]);
+
+        $user->forceFill(['cgu_accepted_at' => now()])->save();
+
+        event(new Registered($user));
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard')->with('status', 'Votre compte a été créé avec succès !');
     }
 }

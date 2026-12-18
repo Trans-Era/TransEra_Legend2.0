@@ -109,7 +109,7 @@
       </li>
       <li>
         <a
-          href="{{ url('/account') }}"
+          href="{{ route('account.edit') }}"
           class="flex items-center gap-3 p-4 transition-colors duration-300"
           :class="$store.app.activeApp === 'account' ? 'text-muted-800 dark:text-muted-100 bg-muted-100 dark:bg-muted-800' : 'text-muted-500 dark:text-muted-400/80 hover:bg-muted-50 dark:hover:bg-muted-800/50'"
           @click="$store.app.activeApp = 'account', $store.isSidebarMobileActive = false"
@@ -146,31 +146,32 @@
     <div class="mt-auto">
       <ul>
         <li>
-          <a
-            href="#"
-            onclick="document.getElementById('formLogout').submit()"
-            class="
-              flex
-              items-center
-              gap-3
-              p-4
-              hover:bg-muted-100
-              dark:hover:bg-muted-800
-              transition-colors
-              duration-300
-            "
-          >
-            <i
-              class="iconify w-5 h-5 text-muted-500"
-              data-icon="ph:sign-out-duotone"
-            ></i>
-            <span class="font-sans text-muted-800 dark:text-muted-500">
-              Logout
-            </span>
-            <form id="formLogout" method="POST" action="{{ route('login.toLogout') }}">
-              @csrf
-            </form>
-          </a>
+          <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button
+              type="submit"
+              class="
+                w-full
+                flex
+                items-center
+                gap-3
+                p-4
+                text-left
+                hover:bg-muted-100
+                dark:hover:bg-muted-800
+                transition-colors
+                duration-300
+              "
+            >
+              <i
+                class="iconify w-5 h-5 text-muted-500"
+                data-icon="ph:sign-out-duotone"
+              ></i>
+              <span class="font-sans text-muted-800 dark:text-muted-500">
+                Déconnexion
+              </span>
+            </button>
+          </form>
         </li>
       </ul>
     </div>

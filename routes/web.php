@@ -9,7 +9,6 @@ use App\Http\Controllers\ErrorController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\RedirectController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,16 +35,30 @@ Route::get('/cars/firebird', [\App\Http\Controllers\Redirect\RedirectController:
 Route::get('/cars/chevrolet-corvette-c7', [\App\Http\Controllers\Redirect\RedirectController::class, 'C7Redirect']);
 Route::get('/cars/{car:slug}', \App\Http\Controllers\Car\ShowController::class)->name('cars.show');
 
-//Route::get('/login', [LoginController::class, 'index'])->name('login.index');
-//Route::post('/login', [LoginController::class, 'store'])->name('login.store');
-//Route::post('/toLogout', [LoginController::class, 'toLogout'])->name('login.toLogout');
+/*
+| Espace compte (connexion, inscription, dashboard) : désactivé en production
+| depuis la suspension Google, actif uniquement en local et pendant les tests.
+*/
+if (app()->environment('local', 'testing')) {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [LoginController::class, 'create'])->name('login');
+        Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 
-//Route::get('/register', [RegisterController::class, 'index'])->name('register.index');
-//Route::post('/register', [RegisterController::class, 'createUser'])->name('register.createUser');
+        Route::get('/register', [RegisterController::class, 'create'])->name('register');
+        Route::post('/register', [RegisterController::class, 'store'])
+            ->middleware('throttle:register')
+            ->name('register.store');
+    });
 
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
-//Route::middleware('auth')->group(function () {
-    //Route::get('/dashboard', DashboardController::class)->name('dashboard.index');
-    //Route::get('/account', AccountController::class)->name('account.index');
-    //Route::put('/account', [AccountController::class, 'update'])->name('account.update');
-//});
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+        Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('/account', [AccountController::class, 'update'])->name('account.update');
+        Route::put('/account/password', [AccountController::class, 'updatePassword'])
+            ->middleware('throttle:password')
+            ->name('account.password');
+    });
+}

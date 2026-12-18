@@ -2,38 +2,50 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Car;
-use App\Models\Brand;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\Account\UpdatePasswordRequest;
+use App\Http\Requests\Account\UpdateProfileRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Http\Request;
-
 
 class AccountController extends Controller
 {
-    public function __contruct()
-    { 
-        $this->middleware('auth');
-    }
-
-    public function __invoke(): View
+    /**
+     * Page "Mon compte".
+     */
+    public function edit(): View
     {
         return view('dashboard.account.index');
     }
 
-    public function update(Request $request)
+    /**
+     * Mise à jour du profil : seuls les champs validés sont enregistrés.
+     */
+    public function update(UpdateProfileRequest $request): RedirectResponse
     {
-        $validatedData = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|max:255',
-            'birth' => 'required|string|max:255',
-            'adress' => 'required|string|max:255'
+        $user = $request->user();
+        $user->fill($request->validated());
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        return redirect()->route('account.edit')->with('status', 'Profil mis à jour avec succès !');
+    }
+
+    /**
+     * Changement de mot de passe : le mot de passe actuel est exigé, puis la
+     * session est régénérée.
+     */
+    public function updatePassword(UpdatePasswordRequest $request): RedirectResponse
+    {
+        $request->user()->update([
+            'password' => $request->validated('password'),
         ]);
-        //dd($validatedData);
-        $user = Auth::user(); 
-        $user->update($validatedData);
-        //dd($user);
-        return redirect()->route('account.index')->with('success', 'Profil mis à jour avec succès !');
+
+        $request->session()->regenerate();
+
+        return redirect()->route('account.edit')->with('status', 'Mot de passe modifié avec succès !');
     }
 }

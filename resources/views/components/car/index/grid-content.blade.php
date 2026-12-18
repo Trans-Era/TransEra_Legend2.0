@@ -2,7 +2,7 @@
   <!--Grid item-->
   @foreach($cars as $car)
     <div
-      x-show="activeBrand === 'all' || activeBrand === '{{ $car->brand->name }}'"
+      x-show="matches('{{ $car->brand->slug }}', '{{ $car->type->slug }}')"
       class="
         group
         flex flex-col
@@ -55,11 +55,15 @@
           </span>
         </div>
       </div>
-      <div class="h-48 flex items-center">
+      <div class="h-48 flex items-center overflow-hidden">
         <img
-          class="object-contain w-full max-w-xs mx-auto"
-          src="{{ asset($car->thumbnail) }}"
-          alt="Vehicle image"
+          class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+          src="{{ asset($car->card_thumbnail) }}"
+          alt="{{ $car->name }}"
+          width="720"
+          height="405"
+          loading="lazy"
+          decoding="async"
         />
       </div>
       <div
@@ -212,10 +216,10 @@
             class="font-sans text-xs space-y-2 text-muted-500 dark:text-muted-400"
           >
             <li class="flex items-center gap-2">
-              <span><span>{{ app\Http\Controllers\Car\IndexController::getDescription($car->id,"info1") }}</span></span>
+              <span><span>{{ $car->getDescriptionValue('info1') }}</span></span>
             </li>
             <li class="flex items-center gap-2">
-              <span><span>{{ app\Http\Controllers\Car\IndexController::getDescription($car->id,"info2") }}</span></span>
+              <span><span>{{ $car->getDescriptionValue('info2') }}</span></span>
             </li>
           </ul>
         </div>
@@ -224,10 +228,10 @@
             class="font-sans text-xs space-y-2 text-muted-500 dark:text-muted-400"
           >
             <li class="flex items-center gap-2">
-              <span><span>{{ app\Http\Controllers\Car\IndexController::getDescription($car->id,"info3") }}</span></span>
+              <span><span>{{ $car->getDescriptionValue('info3') }}</span></span>
             </li>
             <li class="flex items-center gap-2">
-              <span><span>{{ app\Http\Controllers\Car\IndexController::getDescription($car->id,"info4") }}</span></span>
+              <span><span>{{ $car->getDescriptionValue('info4') }}</span></span>
             </li>
           </ul>
         </div>

@@ -16,6 +16,13 @@ trait CreatesApplication
 
         $app->make(Kernel::class)->bootstrap();
 
+        // Garde-fou : RefreshDatabase vide la base. On refuse de tourner
+        // ailleurs que sur la base de test dédiée (la base de dev est partagée).
+        $database = $app['config']->get('database.connections.'.$app['config']->get('database.default').'.database');
+        if ($database !== 'transera_testing') {
+            throw new \RuntimeException("Tests interrompus : base \"{$database}\" au lieu de \"transera_testing\".");
+        }
+
         return $app;
     }
 }

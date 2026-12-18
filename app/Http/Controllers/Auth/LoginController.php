@@ -4,34 +4,44 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
-use AuthenticatesUsers;
 
 class LoginController extends Controller
 {
-    public function index(): View
+    /**
+     * Formulaire de connexion.
+     */
+    public function create(): View
     {
         return view('auth.login.index');
     }
 
-    public function store(LoginRequest $request)
+    /**
+     * Connexion : limitation des tentatives dans LoginRequest, puis nouvel
+     * identifiant de session pour empêcher la fixation de session.
+     */
+    public function store(LoginRequest $request): RedirectResponse
     {
-        if (Auth::attempt(['email' => $request->email, 'password' => $request->password], isset($request->remember_me))) {
-            return redirect()->route('dashboard.index');
-        } else {
-            return view('auth.login.index')->withErrors(['email' => 'Mot de passe ou email incorrect.']);
-        }    
+        $request->authenticate();
+
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('dashboard'));
     }
 
-    public function __construct()
+    /**
+     * Déconnexion : la session et le jeton CSRF sont invalidés.
+     */
+    public function destroy(Request $request): RedirectResponse
     {
-        $this->middleware('guest')->except('toLogout');
-    }
+        Auth::guard('web')->logout();
 
-    public function toLogout()
-    {
-        auth()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('home.index');
     }
 }

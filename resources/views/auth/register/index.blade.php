@@ -21,7 +21,7 @@ class="
 <div class="w-full flex items-center justify-center">
   <div class="relative w-full max-w-2xl mx-auto">
     <!--Form-->
-    <form action="{{ route('register.createUser') }}" method="POST">
+    <form action="{{ route('register.store') }}" method="POST" novalidate>
       @csrf
       <div class="mr-auto ml-auto w-full mt-28">
         <div class="w-full max-w-md mr-auto ml-auto mt-4">
@@ -78,14 +78,19 @@ class="
                     tw-accessibility
                   "
                   placeholder="Adresse email"
-                  type="text"
+                  id="email"
+                  type="email"
                   name="email"
+                  value="{{ old('email') }}"
+                  autocomplete="email"
+                  maxlength="255"
+                  required
+                  autofocus
+                  @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                 />
               </div>
               @error('email')
-                <div class="mt-2 text-sm text-red-600">
-                  {{ "Veuillez vérifier votre email et réessayer." }}
-                </div>
+                <p id="email-error" class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
               @enderror
             </div>
             <!--Field-->
@@ -125,15 +130,67 @@ class="
                     tw-accessibility
                   "
                   placeholder="Mot de passe"
+                  id="password"
                   type="password"
                   name="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                  aria-describedby="password-help @error('password') password-error @enderror"
+                  @error('password') aria-invalid="true" @enderror
                 />
               </div>
+              <p id="password-help" class="mt-2 text-xs text-muted-500">
+                8 caractères minimum, avec une majuscule, une minuscule et un chiffre.
+              </p>
               @error('password')
-                <div class="mt-2 text-sm text-red-600">
-                  {{ "Votre mot de passe doit contenir au moins 8 caractères." }}
-                </div>
+                <p id="password-error" class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
               @enderror
+            </div>
+            <!--Field-->
+            <div class="mb-6">
+              <label
+                for="password_confirmation"
+                class="
+                  block
+                  font-sans
+                  text-sm
+                  font-medium
+                  leading-5
+                  text-muted-700
+                  dark:text-muted-500
+                "
+              >
+                Confirmez le mot de passe
+              </label>
+              <div class="mt-1 rounded-md shadow-sm">
+                <input
+                  class="
+                    w-full
+                    bg-white
+                    dark:bg-muted-700
+                    border border-muted-300
+                    dark:border-muted-500
+                    focus:shadow-xl focus:shadow-muted-400/10
+                    dark:focus:shadow-muted-800/10
+                    placeholder:text-muted-300
+                    dark:placeholder:text-muted-500
+                    text-base text-muted-600
+                    dark:text-muted-200
+                    px-4
+                    py-3
+                    transition-all
+                    duration-300
+                    tw-accessibility
+                  "
+                  placeholder="Confirmez le mot de passe"
+                  id="password_confirmation"
+                  type="password"
+                  name="password_confirmation"
+                  autocomplete="new-password"
+                  required
+                />
+              </div>
             </div>
             <div class="mb-6">
               <div class="w-full">
@@ -162,10 +219,12 @@ class="
                     "
                   >
                     <input
-                      id="remember_me"
+                      id="cgu"
                       type="checkbox"
                       name="cgu"
+                      value="1"
                       required
+                      @checked(old('cgu'))
                       class="
                         peer
                         cursor-pointer
@@ -224,7 +283,7 @@ class="
                     </svg>
                   </div>
                   <label
-                    for="remember_me"
+                    for="cgu"
                     class="
                       font-sans
                       ml-2
@@ -251,6 +310,9 @@ class="
                     </a>
                   </label>
                 </div>
+                @error('cgu')
+                  <p class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
+                @enderror
               </div>
             </div>
             <div class="mb-6">
@@ -291,7 +353,7 @@ class="
             >
               <span>Vous avez deja un compte ?</span>
               <a
-                href="{{ url('login') }}"
+                href="{{ route('login') }}"
                 class="
                   font-medium
                   text-primary-600

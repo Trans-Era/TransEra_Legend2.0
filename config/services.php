@@ -14,6 +14,17 @@ return [
     |
     */
 
+    /*
+    | Avis Google affichés sur l'accueil (API Places "New").
+    | Sans clé ou sans Place ID, la section n'est simplement pas affichée.
+    */
+    'google_places' => [
+        'key' => env('GOOGLE_PLACES_API_KEY'),
+        'place_id' => env('GOOGLE_PLACE_ID'),
+        'language' => env('GOOGLE_PLACES_LANGUAGE', 'fr'),
+        'cache_minutes' => (int) env('GOOGLE_PLACES_CACHE_MINUTES', 180),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

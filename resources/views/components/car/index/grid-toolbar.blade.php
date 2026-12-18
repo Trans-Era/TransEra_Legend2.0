@@ -1,7 +1,7 @@
 <div
   class="
     sticky
-    top-4
+    top-20
     w-full
     flex
     bg-white
@@ -18,6 +18,7 @@
   "
 >
   <button
+    type="button"
     class="
       group
       flex-1 flex
@@ -35,17 +36,20 @@
       duration-300
     "
     :class="activeBrand === 'all' ? 'bg-muted-50 dark:bg-muted-700' : ''"
+    :aria-pressed="(activeBrand === 'all').toString()"
     @click="activeBrand = 'all', resetScroll()"
   >
     <span
       class="block h-10 w-10 group-hover:text-primary-500"
       :class="activeBrand === 'all' ? 'text-primary-500' : ''"
     >
-      <img src="{{ asset('img/logo/all.webp') }}" />
+      <img src="{{ asset('img/logo/all.webp') }}" alt="" />
     </span>
-    <span>All</span>
+    <span>Toutes</span>
   </button>
+  @foreach ($brands as $brand)
   <button
+    type="button"
     class="
       group
       flex-1 flex
@@ -62,71 +66,17 @@
       transition-colors
       duration-300
     "
-    :class="activeBrand === 'Ford' ? 'bg-muted-50 dark:bg-muted-700' : ''"
-    @click="activeBrand = 'Ford', resetScroll()"
+    :class="activeBrand === '{{ $brand->slug }}' ? 'bg-muted-50 dark:bg-muted-700' : ''"
+    :aria-pressed="(activeBrand === '{{ $brand->slug }}').toString()"
+    @click="activeBrand = '{{ $brand->slug }}', resetScroll()"
   >
     <span
       class="block h-10 w-10 group-hover:text-primary-500"
-      :class="activeBrand === 'Ford' ? 'text-primary-500' : ''"
+      :class="activeBrand === '{{ $brand->slug }}' ? 'text-primary-500' : ''"
     >
-      <img src="{{ asset(app\Http\Controllers\Car\IndexController::getBrandIcon(1)) }}" />
+      <img src="{{ asset($brand->icon) }}" alt="" />
     </span>
-    <span>Ford</span>
+    <span>{{ $brand->name }}</span>
   </button>
-  <button
-    class="
-      group
-      flex-1 flex
-      items-center
-      gap-2
-      px-5
-      py-3
-      whitespace-nowrap
-      font-sans
-      text-muted-800
-      dark:text-muted-100
-      hover:bg-muted-50
-      dark:hover:bg-muted-700
-      transition-colors
-      duration-300
-    "
-    :class="activeBrand === 'Chevrolet' ? 'bg-muted-50 dark:bg-muted-700' : ''"
-    @click="activeBrand = 'Chevrolet', resetScroll()"
-  >
-    <span
-      class="block h-10 w-10 group-hover:text-primary-500"
-      :class="activeBrand === 'Chevrolet' ? 'text-primary-500' : ''"
-    >
-      <img src="{{ asset(app\Http\Controllers\Car\IndexController::getBrandIcon(2)) }}" />
-    </span>
-    <span>Chevrolet</span>
-  </button>
-  <button
-    class="
-      group
-      flex-1 flex
-      items-center
-      gap-2
-      px-5
-      py-3
-      whitespace-nowrap
-      font-sans
-      text-muted-800
-      dark:text-muted-100
-      hover:bg-muted-50
-      dark:hover:bg-muted-700
-      transition-colors
-      duration-300
-    "
-    :class="activeBrand === 'Pontiac' ? 'bg-muted-50 dark:bg-muted-700' : ''"
-    @click="activeBrand = 'Pontiac', resetScroll()"
-  >
-    <span
-      class="block h-10 w-10 group-hover:text-primary-500"
-      :class="activeBrand === 'Pontiac' ? 'text-primary-500' : ''"
-    >
-    <img src="{{ asset(app\Http\Controllers\Car\IndexController::getBrandIcon(3)) }}" />
-    </span>
-    <span>Pontiac</span>
-  </button>
+  @endforeach
 </div>

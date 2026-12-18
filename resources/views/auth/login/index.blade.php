@@ -83,7 +83,12 @@
           <div class="mt-6">
             <div class="mt-5">
               <!--Form-->
-              <form action="{{ route('login.store') }}" method="POST">
+              @if (session('status'))
+                <div class="mb-4 p-3 text-sm text-green-700 bg-green-50 dark:bg-muted-700 dark:text-green-400" role="status">
+                  {{ session('status') }}
+                </div>
+              @endif
+              <form action="{{ route('login.store') }}" method="POST" novalidate>
                 @csrf
                 <!--Field-->
                 <div>
@@ -122,11 +127,20 @@
                         tw-accessibility
                       "
                       placeholder="Adresse email"
-                      id="email" 
+                      id="email"
                       type="email"
                       name="email"
+                      value="{{ old('email') }}"
+                      autocomplete="username"
+                      maxlength="255"
+                      required
+                      autofocus
+                      @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                     />
                   </div>
+                  @error('email')
+                    <p id="email-error" class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
+                  @enderror
                 </div>
     
                 <!--Field-->
@@ -169,15 +183,15 @@
                       id="password"
                       type="password"
                       name="password"
+                      autocomplete="current-password"
+                      required
+                      @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                     />
                   </div>
+                  @error('password')
+                    <p id="password-error" class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
+                  @enderror
                 </div>
-                
-                @error('email')
-                  <div class="mt-2 text-sm text-red-600">
-                    {{ $message }}
-                  </div>
-                @enderror
     
                 <!--Remember-->
                 <div class="mt-6 flex items-center justify-between">
@@ -206,9 +220,11 @@
                       "
                     >
                       <input
-                        id="remember_me"
-                        name="remember_me"
+                        id="remember"
+                        name="remember"
+                        value="1"
                         type="checkbox"
+                        @checked(old('remember'))
                         class="peer cursor-pointer opacity-0 absolute h-5 w-5 z-20"
                       />
                       <div
@@ -259,7 +275,7 @@
                       </svg>
                     </div>
                     <label
-                      for="remember_me"
+                      for="remember"
                       class="
                         font-sans
                         ml-2
@@ -336,7 +352,7 @@
                 "
               >
                 <a 
-                  href="{{ route('register.index') }}" 
+                  href="{{ route('register') }}"
                   class="
                     font-medium
                     text-primary-600

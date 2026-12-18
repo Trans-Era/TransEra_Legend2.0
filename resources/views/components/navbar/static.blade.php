@@ -1,4 +1,4 @@
-<nav class="fixed w-full z-50 transition-all duration-300 ease-in-out flex flex-col flex-shrink-0 divide-y divide-white/10" x-data="navbar()" x-init="initTheme()" x-on:scroll.window="scroll()" x-on:mouseleave="megamenuOpened = false, openedMegamenu = ''" x-bind:class="{
+<nav class="fixed w-full z-50 transition-all duration-300 ease-in-out flex flex-col flex-shrink-0 divide-y divide-white/10" x-data="navbar()" x-init="initTheme()" x-on:scroll.window="scroll()" x-on:mouseleave="hoverLeave()" x-on:click.outside="closeMegamenu()" x-on:keydown.escape.window="closeWithEscape()" x-bind:class="{
             'bg-muted-900 dark:bg-muted-800 divide-muted-800 dark:divide-muted-700 shadow-lg dark:shadow-muted-800/10': scrolled || megamenuOpened,
             'divide-white/10': !scrolled || !megamenuOpened,
             'bg-muted-900 dark:bg-muted-800 divide-muted-800 dark:divide-muted-700': mobileOpen,
@@ -59,20 +59,20 @@
             mb-1
             lg:flex-row lg:mx-auto lg:mt-0 lg:mb-0 lg:gap-x-4
           ">
-          <li class="relative" x-on:mouseover="megamenuOpened = true, openedMegamenu = 'megamenu-1'">
-            <button type="button" class="group relative inline-flex items-center gap-1 text-base font-sans font-light py-2 md:mx-2 tw-accessibility text-white hover:text-primary-500 z-50" :class="[
+          <li class="relative" x-on:mouseenter="hoverMegamenu('megamenu-1')">
+            <button type="button" aria-haspopup="true" aria-controls="megamenu-1" :aria-expanded="isOpen('megamenu-1').toString()" @click="toggleMegamenu('megamenu-1')" class="group relative inline-flex items-center gap-1 text-base font-sans font-light py-2 md:mx-2 tw-accessibility text-white hover:text-primary-500" :class="[
               megamenuOpened ? 'z-40' : 'z-50',
             ]">
               <span>Vehicules</span>
               <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" :class="[
-                openedMegamenu === 'megamenu-1' &amp;&amp; megamenuOpened ? 'rotate-180' : '',
+                isOpen('megamenu-1') ? 'rotate-180' : '',
               ]" data-icon="lucide:chevron-down" class="iconify w-5 h-5 text-white group-hover:text-primary-500 transition-transform duration-300 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"></path></svg>
             </button>
 
             <!--Megamenu-->
-            <div class="fixed lg:absolute top-0 lg:top-14 inset-x-0 lg:left-0 w-full lg:w-[540px] h-screen lg:h-auto pt-2 lg:-translate-x-1/4 transition-all duration-300 opacity-0 translate-y-1 pointer-events-none z-0" x-bind:class="{
-                'opacity-100 translate-y-0 z-50': openedMegamenu === 'megamenu-1',
-                'opacity-0 translate-y-1 pointer-events-none z-0': openedMegamenu !== 'megamenu-1'
+            <div id="megamenu-1" class="fixed lg:absolute top-0 lg:top-14 inset-x-0 lg:left-0 w-full lg:w-[540px] h-screen lg:h-auto pt-2 lg:-translate-x-1/4 transition-all duration-300 opacity-0 translate-y-1 pointer-events-none invisible z-0" x-bind:class="{
+                'opacity-100 translate-y-0 visible z-50': isOpen('megamenu-1'),
+                'opacity-0 translate-y-1 pointer-events-none invisible z-0': !isOpen('megamenu-1')
               }">
               <div class="
                   relative
@@ -101,7 +101,7 @@
                     justify-center
                     text-muted-600
                     dark:text-muted-200
-                  " @click="megamenuOpened = false, openedMegamenu = ''">
+                  " aria-label="Fermer le menu" @click="closeMegamenu()">
                   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:x" class="iconify w-6 h-6 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"></path></svg>
                 </button>
 
@@ -119,7 +119,7 @@
                   ">
                   <!--Grid item-->
                   @foreach($types as $type)
-                  <a href="{{ url('/cars') }}" class="
+                  <a href="{{ route('cars.index', ['type' => $type->slug]) }}" class="
                       relative
                       flex
                       gap-4
@@ -157,19 +157,19 @@
               </div>
             </div>
           </li>
-          <li class="relative" x-on:mouseover="megamenuOpened = true, openedMegamenu = 'megamenu-2'">
-            <button type="button" class="group relative inline-flex items-center gap-1 text-base font-sans font-light py-2 md:mx-2 tw-accessibility text-white hover:text-primary-500 z-50" :class="[
+          <li class="relative" x-on:mouseenter="hoverMegamenu('megamenu-2')">
+            <button type="button" aria-haspopup="true" aria-controls="megamenu-2" :aria-expanded="isOpen('megamenu-2').toString()" @click="toggleMegamenu('megamenu-2')" class="group relative inline-flex items-center gap-1 text-base font-sans font-light py-2 md:mx-2 tw-accessibility text-white hover:text-primary-500" :class="[
               megamenuOpened ? 'z-40' : 'z-50',
             ]">
               <span>Marque</span>
               <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" :class="[
-                openedMegamenu === 'megamenu-2' &amp;&amp; megamenuOpened ? 'rotate-180' : '',
+                isOpen('megamenu-2') ? 'rotate-180' : '',
               ]" data-icon="lucide:chevron-down" class="iconify w-5 h-5 text-white group-hover:text-primary-500 transition-transform duration-300 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"></path></svg>
             </button>
             <!--Megamenu-->
-            <div class="fixed lg:absolute top-0 lg:top-14 inset-x-0 lg:left-0 w-full lg:w-[540px] h-screen lg:h-auto pt-2 lg:-translate-x-1/4 transition-all duration-300 opacity-0 translate-y-1 pointer-events-none z-0" x-bind:class="{
-                'opacity-100 translate-y-0 z-50': openedMegamenu === 'megamenu-2',
-                'opacity-0 translate-y-1 pointer-events-none z-0': openedMegamenu !== 'megamenu-2'
+            <div id="megamenu-2" class="fixed lg:absolute top-0 lg:top-14 inset-x-0 lg:left-0 w-full lg:w-[540px] h-screen lg:h-auto pt-2 lg:-translate-x-1/4 transition-all duration-300 opacity-0 translate-y-1 pointer-events-none invisible z-0" x-bind:class="{
+                'opacity-100 translate-y-0 visible z-50': isOpen('megamenu-2'),
+                'opacity-0 translate-y-1 pointer-events-none invisible z-0': !isOpen('megamenu-2')
               }">
               <div class="
                   relative
@@ -198,7 +198,7 @@
                     justify-center
                     text-muted-600
                     dark:text-muted-200
-                  " @click="megamenuOpened = false, openedMegamenu = ''">
+                  " aria-label="Fermer le menu" @click="closeMegamenu()">
                   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:x" class="iconify w-6 h-6 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"></path></svg>
                 </button>
 
@@ -216,7 +216,7 @@
                   ">
                   @foreach($brands as $brand)
                   <!--Grid item-->
-                  <a href="{{ url('/cars') }}" class="
+                  <a href="{{ route('cars.index', ['brand' => $brand->slug]) }}" class="
                       relative
                       flex
                       gap-4
@@ -248,7 +248,7 @@
               </div>
             </div>
           </li>
-          <li x-on:mouseover="megamenuOpened = false, openedMegamenu = ''">
+          <li x-on:mouseenter="hoverLeave()">
             <a href="{{ url('contact') }}" class="
                 block
                 text-base
@@ -262,9 +262,9 @@
               Contact
             </a>
           </li>
-          @if(Auth::check())
-          <li x-on:mouseover="megamenuOpened = false, openedMegamenu = ''">
-            <a href="{{ url('/dashboard') }}" class="
+          @if(Route::has('dashboard') && Auth::check())
+          <li x-on:mouseenter="hoverLeave()">
+            <a href="{{ route('dashboard') }}" class="
                 block
                 text-base
                 font-sans font-light
@@ -300,7 +300,7 @@
                   h-10
                   bg-muted-800/30
                 ">
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none opacity-0 -translate-x-[50%] -translate-y-[150%]" :class="[
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none" :class="[
                     !$store.app.isDark
                       ? 'opacity-100 -translate-x-[50%] -translate-y-1/2'
                       : 'opacity-0  -translate-x-[50%] -translate-y-[150%]',
@@ -317,7 +317,7 @@
                     <path class="fill-current" d="M18.36 5.64l1.42-1.42"></path>
                   </g>
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none opacity-100 -translate-x-[45%] -translate-y-1/2" :class="[
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none" :class="[
                     !$store.app.isDark
                       ? 'opacity-0 -translate-x-[45%] -translate-y-[150%]'
                       : 'opacity-100 -translate-x-[45%] -translate-y-1/2',
@@ -391,7 +391,7 @@
                 h-10
                 bg-muted-800/30
               ">
-              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none opacity-0 -translate-x-[50%] -translate-y-[150%]" :class="[
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none" :class="[
                   !$store.app.isDark
                     ? 'opacity-100 -translate-x-[50%] -translate-y-1/2'
                     : 'opacity-0  -translate-x-[50%] -translate-y-[150%]',
@@ -408,7 +408,7 @@
                   <path class="fill-current" d="M18.36 5.64l1.42-1.42"></path>
                 </g>
               </svg>
-              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none opacity-100 -translate-x-[45%] -translate-y-1/2" :class="[
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="block absolute top-1/2 left-1/2 w-5 h-5 text-yellow-400 transition-all duration-300 pointer-events-none" :class="[
                   !$store.app.isDark
                     ? 'opacity-0 -translate-x-[45%] -translate-y-[150%]'
                     : 'opacity-100 -translate-x-[45%] -translate-y-1/2',
@@ -420,8 +420,10 @@
             </span>
           </label>
         </div>
-        <!--@if(Auth::check())
-          <a href="{{ url('/account') }}" class="
+        {{-- Bouton compte : visible seulement si les routes de connexion sont actives (en local) --}}
+        @if(Route::has('login'))
+        @auth
+          <a href="{{ route('dashboard') }}" aria-label="Mon espace" class="
             relative
             font-sans font-normal
             inline-flex
@@ -445,7 +447,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:user" class="iconify w-4 h-4 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g></svg>
           </a>
         @else
-            <a href="" class="
+            <a href="{{ route('login') }}" aria-label="Connexion" class="
               relative
               font-sans font-normal
               inline-flex
@@ -468,7 +470,8 @@
             ">
             <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:user" class="iconify w-4 h-4 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g></svg>
           </a>
-        @endif-->
+        @endauth
+        @endif
       </div>
     </div>
   </div>

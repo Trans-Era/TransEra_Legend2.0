@@ -37,6 +37,14 @@
         duration-300
         "
     >
+        @if (session('status'))
+            <div class="max-w-xl mx-auto mt-6 px-4" x-data="{ open: true }" x-show="open" x-init="setTimeout(() => open = false, 6000)">
+                <div class="p-3 text-sm text-green-700 bg-green-50 dark:bg-muted-800 dark:text-green-400" role="status">
+                    {{ session('status') }}
+                </div>
+            </div>
+        @endif
+
         <!-- Renders the page body -->
         {{ $slot }}
     </div>

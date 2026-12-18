@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,6 +44,19 @@ class Car extends Model
     }
 
     /**
+     * Image des cartes (accueil, /cars) : version "-card" recadrée par
+     * tools/car_card_thumbnail.py si elle existe, sinon la miniature d'origine.
+     */
+    protected function cardThumbnail(): Attribute
+    {
+        return Attribute::get(function () {
+            $card = Str::replaceLast('.webp', '-card.webp', (string) $this->thumbnail);
+
+            return $card !== $this->thumbnail && is_file(public_path($card)) ? $card : $this->thumbnail;
+        });
+    }
+
+    /**
      * Get the route key for the model.
      */
     public function getRouteKeyName(): string
@@ -58,7 +73,7 @@ class Car extends Model
     }
 
     /**
-     * @return BelongsTo<Brand, Car>
+     * @return BelongsTo<Modele, Car>
      */
     public function modele(): BelongsTo
     {
@@ -74,19 +89,30 @@ class Car extends Model
     }
 
     /**
+     * Note: "description" et "photo" sont aussi des colonnes de la table cars,
+     * d'où les noms au pluriel pour les relations.
+     *
      * @return HasMany<Description>
      */
-    public function description(): HasMany
+    public function descriptions(): HasMany
     {
-        return $this->hasMany(Car::class);
+        return $this->hasMany(Description::class);
+    }
+
+    /**
+     * Valeur d'une description (info1, info2...) à partir de la relation chargée.
+     */
+    public function getDescriptionValue(string $name): string
+    {
+        return (string) optional($this->descriptions->firstWhere('name', $name))->value;
     }
 
     /**
      * @return HasMany<Photo>
      */
-    public function photo(): HasMany
+    public function photos(): HasMany
     {
-        return $this->hasMany(Car::class);
+        return $this->hasMany(Photo::class);
     }
 
     public function reservations()

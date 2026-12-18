@@ -14,7 +14,7 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('home.index', [
-            'cars' => Car::all(),
+            'cars' => Car::with('brand')->get(),
             'brands' => Brand::all(),
         ]);
     }

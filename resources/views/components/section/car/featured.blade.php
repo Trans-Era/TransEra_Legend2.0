@@ -101,11 +101,15 @@
             </span>
           </div>
         </div>
-        <div class="relative h-48 p-4 bg-muted-100 dark:bg-muted-800/80 group-hover:bg-rose-500 transition-colors duration-300">
+        <div class="relative h-48 overflow-hidden bg-muted-100 dark:bg-muted-800/80 group-hover:bg-rose-500 transition-colors duration-300">
           <img
-            class="absolute -bottom-4 left-6 object-contain w-full"
-            src="{{ asset($car->thumbnail) }}"
-            alt="Vehicle image"
+            class="absolute inset-0 w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+            src="{{ asset($car->card_thumbnail) }}"
+            alt="{{ $car->name }}"
+            width="720"
+            height="405"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div

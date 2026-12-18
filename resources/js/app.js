@@ -3,6 +3,7 @@ import './bootstrap';
 import '@purge-icons/generated'
 //Swiper
 import Swiper from 'swiper/bundle';
+import 'swiper/css';
 window.Swiper = Swiper
 
 window.emailjs = emailjs
