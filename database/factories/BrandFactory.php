@@ -19,6 +19,7 @@ class BrandFactory extends Factory
         return [
             'icon' => 'img/brand/1/icon.webp',
             'name' => fake()->name(),
+            'year' => fake()->numberBetween(1900, 2000),
         ];
     }
 }

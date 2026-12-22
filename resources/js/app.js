@@ -15,6 +15,7 @@ import intersect from '@alpinejs/intersect'
 import persist from '@alpinejs/persist'
 import emailjs from '@emailjs/browser'
 import { insertBgImages } from './utils/bg'
+import { initTel } from './tel'
 
 import './components'
 import './pages'
@@ -36,6 +37,9 @@ Alpine.store('app', {
 })
 //Start Alpine
 Alpine.start()
+
+// Charte noir et rouge : chargement, son, animations (resources/js/tel.js)
+initTel()
 
 document.onreadystatechange = function () {
   if (document.readyState == 'complete') {

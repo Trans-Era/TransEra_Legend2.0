@@ -19,6 +19,7 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="ACCOUNT_ENABLED" value="true" force="true"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_DRIVER" value="array"/>
         <!-- Base dédiée aux tests : ne JAMAIS pointer vers la base de dev (partagée). -->

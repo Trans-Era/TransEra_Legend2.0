@@ -1,594 +1,72 @@
-<div class="py-8 px-4 md:px-6 pb-24">
-  <!--Title-->
-  <div class="flex items-center mb-6">
-    <div>
-      <h1 class="font-sans text-2xl lg:text-3xl text-muted-800 dark:text-white">
-        My Dashboard
-      </h1>
-    </div>
-  </div>
+{{-- Tableau de bord : en-tête pilote, réservations, offres du moment --}}
+@props(['lastReservation' => null, 'penultimateReservation' => null])
 
-  <!--Grid-->
-  <div class="grid ltablet:grid-cols-12 lg:grid-cols-12 gap-6">
-    <!--Grid item-->
-    <div class="ltablet:col-span-8 lg:col-span-8">
-      @if ($lastReservation)
-      <!-- Card avec la dernière réservation -->
-      <div
-        class="
-          h-full
-          grid
-          ltablet:grid-cols-2
-          lg:grid-cols-2
-          border border-muted-200
-          dark:border-muted-800
-          bg-white
-          dark:bg-muted-900
-        "
-      >
-        <!-- Left -->
-        <div class="flex items-center justify-center py-8">
-          <div>
-            <img
-              class="max-w-[320px] mx-auto"
-              src="/img/vehicles/grid/6.png"
-              alt="Vehicle"
-            />
-          </div>
-        </div>
-        <!-- Right -->
-        <div
-          class="
-            w-full
-            flex flex-col
-            p-8
-            border-l border-muted-200
-            dark:border-muted-800
-          "
-        >
-          <!-- Title -->
-          <div class="flex items-center gap-4 mb-10">
-            <div class="leading-tight">
-              <h3
-                class="
-                  font-sans font-semibold
-                  text-xl text-muted-800
-                  dark:text-muted-50
-                "
-              >
-                Votre réservation
-              </h3>
-              <p class="font-sans text-xs text-muted-400">
-                En préparation
-              </p>
-            </div>
-            <div class="ml-auto">
-              <span
-                class="
-                  font-sans font-light
-                  text-lg text-muted-800
-                  dark:text-muted-50
-                "
-              >
-                {{ $lastReservation->start_date->format('d M') }} au
-                {{ $lastReservation->end_date->format('d M Y') }}
-              </span>
-            </div>
-          </div>
-          <!-- Maintenance -->
-          <div class="w-full mt-auto">
-            <!-- Inner grid -->
-            <div class="grid grid-cols-2 gap-4">
-              <!-- Grid item -->
-              <div class="flex items-center gap-2 font-sans text-muted-500">
-                <i
-                  class="iconify w-4 h-4 text-emerald-500"
-                  data-icon="lucide:check"
-                ></i>
-                <span class="text-xs lg:text-sm">Carte d'identité</span>
-              </div>
-              <!-- Grid item -->
-              <div class="flex items-center gap-2 font-sans text-muted-500">
-                <i
-                  class="iconify w-4 h-4 text-emerald-500"
-                  data-icon="lucide:check"
-                ></i>
-                <span class="text-xs lg:text-sm">Permis</span>
-              </div>
-              <!-- Grid item -->
-              <div class="flex items-center gap-2 font-sans text-muted-500">
-                <i
-                  class="iconify w-4 h-4 text-emerald-500"
-                  data-icon="lucide:check"
-                ></i>
-                <span class="text-xs lg:text-sm">Justificatif de domicile</span>
-              </div>
-              <!-- Grid item -->
-              <div class="flex items-center gap-2 font-sans text-muted-500">
-                <i
-                  class="iconify w-4 h-4 text-emerald-500"
-                  data-icon="lucide:check"
-                ></i>
-                <span class="text-xs lg:text-sm">Accompte</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    @else
-      <!-- Card pour aucune réservation -->
-      <div
-        class="
-          h-full
-          flex
-          items-center
-          justify-center
-          border border-muted-200
-          dark:border-muted-800
-          bg-white
-          dark:bg-muted-900
-          p-8
-        "
-      >
-        <div class="text-center">
-          <h3
-            class="
-              font-sans font-semibold
-              text-xl text-muted-800
-              dark:text-muted-50
-              mb-4
-            "
-          >
-            Aucune réservation trouvée
-          </h3>
-          <p class="font-sans text-sm text-muted-400 mb-6">
-            Vous n'avez pas encore de réservation. Pourquoi ne pas en créer une ?
-          </p>
-          <!--Button-->
-        <a
-          href="{{ url('/cars') }}"
-          class="
-            relative
-            font-sans font-normal
-            inline-flex
-            items-center
-            justify-center
-            leading-5
-            no-underline
-            mt-6
-            w-full
-            space-x-1
-            text-white
-            bg-muted-800
-            dark:bg-primary-600
-            h-12
-            px-5
-            py-3
-            text-base
-            hover:bg-muted-700
-            dark:hover:bg-primary-500
-            hover:shadow-xl hover:shadow-muted-300/20
-            dark:hover:shadow-primary-600/20
-            tw-accessibility
-            transition-all
-            duration-300
-          "
-          >
-            Consulter la flotte
-        </a>
-        </div>
-      </div>
-    @endif
-    </div>
-    <!--Grid item-->
-    <div class="ltablet:col-span-4 lg:col-span-4">
-      <!--Card-->
-      <div
-        class="
-          h-full
-          flex flex-col
-          p-8
-          border border-muted-200
-          dark:border-muted-800
-          bg-white
-          dark:bg-muted-900
-        "
-      >
-        <!--Title-->
-        <div class="flex items-center gap-4 mb-10">
-          <div class="leading-tight">
-            <h3
-              class="
-                font-sans font-semibold
-                text-xl text-muted-800
-                dark:text-muted-50
-              "
-            >
-              Promo du jours
-            </h3>
-            <p class="font-sans text-xs text-muted-400">For next maintenance</p>
-          </div>
-          <div class="ml-auto">
-            <span
-              class="
-                font-sans font-semibold
-                text-xl text-muted-800
-                dark:text-muted-50
-              "
-            >
-              -50%
-            </span>
-          </div>
-        </div>
-        <!--Tier-->
-        <div class="w-full mb-4">
-          <div class="flex items-center gap-2 mb-4">
-            <div
-              class="
-                h-9
-                w-9
-                flex
-                items-center
-                justify-center
-                rounded-full
-                border-2 border-primary-600
-                bg-primary-500/20
-                text-primary-500
-              "
-            >
-              <span class="font-sans font-semibold text-sm">50</span>
-            </div>
-            <div>
-              <h4
-                class="font-sans font-medium text-muted-800 dark:text-muted-50"
-              >
-                Promotion's name
-              </h4>
-              <p class="font-sans text-xs text-muted-400">Des promotions qui sont temporaire</p>
-            </div>
-          </div>
-          <div
-            class="
-              font-sans
-              text-xs
-              lg:text-sm
-              text-muted-500
-              dark:text-muted-400
-            "
-          >
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Si
-              longus, levis dictata sunt. Idem iste, inquam, de voluptate quid
-              sentit? Quis est, qui non oderit
-            </p>
-          </div>
-        </div>
-        <!--Action-->
-        <div class="w-full mt-auto">
-          <!--Button-->
-          <a
-            href="#"
-            class="
-              relative
-              font-sans font-normal
-              inline-flex
-              items-center
-              justify-center
-              leading-5
-              no-underline
-              mt-6
-              w-full
-              space-x-1
-              text-white
-              bg-muted-800
-              dark:bg-primary-600
-              h-12
-              px-5
-              py-3
-              text-base
-              hover:bg-muted-700
-              dark:hover:bg-primary-500
-              hover:shadow-xl hover:shadow-muted-300/20
-              dark:hover:shadow-primary-600/20
-              tw-accessibility
-              transition-all
-              duration-300
-            "
-          >
-            Schedule Maintenance
-          </a>
-        </div>
-      </div>
-    </div>
-    <!--Grid item-->
-    <div class="ltablet:col-span-8 lg:col-span-8">
+@php
+    $user = auth()->user();
+    $count = $user->reservations()->count();
+    $first = $user->name ? explode(' ', trim($user->name))[0] : null;
+@endphp
+
+<header class="tel-dash-head">
+    <span class="tel-tag">[ TABLEAU DE BORD ]</span>
+    <h1>Bonjour{{ $first ? ',' : '' }} <span class="tel-red">{{ $first ?: 'pilote' }}</span></h1>
+    <dl class="tel-dash-stats">
+        <div><dt>RÉSERVATIONS</dt><dd>{{ str_pad($count, 2, '0', STR_PAD_LEFT) }}</dd></div>
+        <div><dt>MEMBRE DEPUIS</dt><dd>{{ $user->created_at?->locale('fr')->translatedFormat('M Y') ?? '—' }}</dd></div>
+        <div><dt>STATUT</dt><dd class="tel-red">ACTIF</dd></div>
+    </dl>
+</header>
+
+<div class="tel-dash-grid">
+    <div class="tel-dash-col">
+        @if ($lastReservation)
+            <x-dashboard.home.reservation :reservation="$lastReservation" title="Votre réservation" num="01" />
+        @else
+            <article class="tel-panel tel-corners tel-dash-empty">
+                <span class="tel-mono tel-red">[ 01 ] VOTRE RÉSERVATION</span>
+                <h3>Aucune réservation trouvée</h3>
+                <p>Vous n'avez pas encore de réservation. Pourquoi ne pas en créer une ?</p>
+                <a href="{{ url('/cars') }}" class="tel-btn fill">CONSULTER LA FLOTTE ▸</a>
+            </article>
+        @endif
+
         @if ($penultimateReservation)
-        <!-- Card avec l'avant-dernière réservation -->
-        <div
-          class="
-            h-full
-            grid
-            ltablet:grid-cols-2
-            lg:grid-cols-2
-            border border-muted-200
-            dark:border-muted-800
-            bg-white
-            dark:bg-muted-900
-          "
-        >
-          <!-- Left -->
-          <div class="flex items-center justify-center py-8">
-            <div>
-              <img
-                class="max-w-[320px] mx-auto"
-                src="/img/vehicles/grid/6.png"
-                alt="Vehicle"
-              />
-            </div>
-          </div>
-          <!-- Right -->
-          <div
-            class="
-              w-full
-              flex flex-col
-              p-8
-              border-l border-muted-200
-              dark:border-muted-800
-            "
-          >
-            <!-- Title -->
-            <div class="flex items-center gap-4 mb-10">
-              <div class="leading-tight">
-                <h3
-                  class="
-                    font-sans font-semibold
-                    text-xl text-muted-800
-                    dark:text-muted-50
-                  "
-                >
-                  Votre avant-dernière réservation
-                </h3>
-                <p class="font-sans text-xs text-muted-400">En préparation</p>
-              </div>
-              <div class="ml-auto">
-                <span
-                  class="
-                    font-sans font-light
-                    text-lg text-muted-800
-                    dark:text-muted-50
-                  "
-                >
-                  {{ $penultimateReservation->start_date->format('d M') }} au
-                  {{ $penultimateReservation->end_date->format('d M Y') }}
-                </span>
-              </div>
-            </div>
-            <!-- Maintenance -->
-            <div class="w-full mt-auto">
-              <!-- Inner grid -->
-              <div class="grid grid-cols-2 gap-4">
-                <!-- Grid item -->
-                <div class="flex items-center gap-2 font-sans text-muted-500">
-                  <i
-                    class="iconify w-4 h-4 text-emerald-500"
-                    data-icon="lucide:check"
-                  ></i>
-                  <span class="text-xs lg:text-sm">Carte d'identité</span>
-                </div>
-                <!-- Grid item -->
-                <div class="flex items-center gap-2 font-sans text-muted-500">
-                  <i
-                    class="iconify w-4 h-4 text-emerald-500"
-                    data-icon="lucide:check"
-                  ></i>
-                  <span class="text-xs lg:text-sm">Permis</span>
-                </div>
-                <!-- Grid item -->
-                <div class="flex items-center gap-2 font-sans text-muted-500">
-                  <i
-                    class="iconify w-4 h-4 text-emerald-500"
-                    data-icon="lucide:check"
-                  ></i>
-                  <span class="text-xs lg:text-sm">Justificatif de domicile</span>
-                </div>
-                <!-- Grid item -->
-                <div class="flex items-center gap-2 font-sans text-muted-500">
-                  <i
-                    class="iconify w-4 h-4 text-emerald-500"
-                    data-icon="lucide:check"
-                  ></i>
-                  <span class="text-xs lg:text-sm">Accompte</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      @else
-    <!-- Card pour aucune avant-dernière réservation -->
-    <div
-      class="
-        h-full
-        flex
-        items-center
-        justify-center
-        border border-muted-200
-        dark:border-muted-800
-        bg-white
-        dark:bg-muted-900
-        p-8
-      "
-    >
-      <div class="text-center">
-        <h3
-          class="
-            font-sans font-semibold
-            text-xl text-muted-800
-            dark:text-muted-50
-            mb-4
-          "
-        >
-          Aucune avant-dernière réservation trouvée
-        </h3>
-        <p class="font-sans text-sm text-muted-400 mb-6">
-          Vous n'avez pas encore assez de réservations pour afficher une
-          avant-dernière réservation.
-        </p>
-        <!--Button-->
-        <a
-          href="{{ url('/cars') }}"
-          class="
-            relative
-            font-sans font-normal
-            inline-flex
-            items-center
-            justify-center
-            leading-5
-            no-underline
-            mt-6
-            w-full
-            space-x-1
-            text-white
-            bg-muted-800
-            dark:bg-primary-600
-            h-12
-            px-5
-            py-3
-            text-base
-            hover:bg-muted-700
-            dark:hover:bg-primary-500
-            hover:shadow-xl hover:shadow-muted-300/20
-            dark:hover:shadow-primary-600/20
-            tw-accessibility
-            transition-all
-            duration-300
-          "
-          >
-            Consulter la flotte
-        </a>
-      </div>
+            <x-dashboard.home.reservation :reservation="$penultimateReservation" title="Votre avant-dernière réservation" num="02" />
+        @else
+            <article class="tel-panel tel-dash-empty is-small">
+                <span class="tel-mono tel-red">[ 02 ] HISTORIQUE</span>
+                <h3>Aucune avant-dernière réservation trouvée</h3>
+                <p>Vous n'avez pas encore assez de réservations pour afficher une avant-dernière réservation.</p>
+                <a href="{{ url('/cars') }}" class="tel-btn ghost">CONSULTER LA FLOTTE ▸</a>
+            </article>
+        @endif
     </div>
-  @endif
-</div>
 
-    <!--Grid item-->
-    <div class="ltablet:col-span-4 lg:col-span-4">
-      <!--Card-->
-      <div
-        class="
-          h-full
-          flex flex-col
-          p-8
-          border border-muted-200
-          dark:border-muted-800
-          bg-white
-          dark:bg-muted-900
-        "
-      >
-        <!--Title-->
-        <div class="flex items-center gap-4 mb-10">
-          <div class="leading-tight">
-            <h3
-              class="
-                font-sans font-semibold
-                text-xl text-muted-800
-                dark:text-muted-50
-              "
-            >
-              Concours
-            </h3>
-            <p class="font-sans text-xs text-muted-400">Nombre de participant</p>
-          </div>
-          <div class="ml-auto">
-            <span
-              class="
-                font-sans font-semibold
-                text-xl text-muted-800
-                dark:text-muted-50
-              "
-            >
-              1000
-            </span>
-          </div>
-        </div>
-        <!--Tier-->
-        <div class="w-full mb-4">
-          <div class="flex items-center gap-2 mb-4">
-            <div
-              class="
-                h-9
-                w-9
-                flex
-                items-center
-                justify-center
-                rounded-full
-                border-2 border-primary-600
-                bg-primary-500/20
-                text-primary-500
-              "
-            >
-              <span class="font-sans font-semibold text-sm">10</span>
+    <div class="tel-dash-col">
+        <article class="tel-panel tel-dash-offer">
+            <div class="tel-dash-offer-head">
+                <div>
+                    <span class="tel-mono tel-red">[ 03 ] PROMO DU JOUR</span>
+                    <h3>Promotion's name</h3>
+                    <p class="tel-dash-sub">Des promotions qui sont temporaires</p>
+                </div>
+                <strong class="tel-dash-big">-50%</strong>
             </div>
-            <div>
-              <h4
-                class="font-sans font-medium text-muted-800 dark:text-muted-50"
-              >
-                Edition N°XX
-              </h4>
-              <p class="font-sans text-xs text-muted-400">Condition et cadeaux</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Si longus, levis dictata sunt. Idem iste, inquam, de voluptate quid sentit? Quis est, qui non oderit</p>
+            <a href="#" class="tel-btn ghost">J'EN PROFITE ▸</a>
+        </article>
+
+        <article class="tel-panel tel-dash-offer">
+            <div class="tel-dash-offer-head">
+                <div>
+                    <span class="tel-mono tel-red">[ 04 ] CONCOURS</span>
+                    <h3>Edition N°XX</h3>
+                    <p class="tel-dash-sub">Condition et cadeaux</p>
+                </div>
+                <strong class="tel-dash-big">1000<small>PARTICIPANTS</small></strong>
             </div>
-          </div>
-          <div
-            class="
-              font-sans
-              text-xs
-              lg:text-sm
-              text-muted-500
-              dark:text-muted-400
-            "
-          >
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Si
-              longus, levis dictata sunt. Idem iste, inquam, de voluptate quid
-              sentit? Quis est, qui non oderit
-            </p>
-          </div>
-        </div>
-        <!--Action-->
-        <div class="w-full mt-auto">
-          <!--Button-->
-          <a
-            href="#"
-            class="
-              relative
-              font-sans font-normal
-              inline-flex
-              items-center
-              justify-center
-              leading-5
-              no-underline
-              mt-6
-              w-full
-              space-x-1
-              text-white
-              bg-muted-800
-              dark:bg-primary-600
-              h-12
-              px-5
-              py-3
-              text-base
-              hover:bg-muted-700
-              dark:hover:bg-primary-500
-              hover:shadow-xl hover:shadow-muted-300/20
-              dark:hover:shadow-primary-600/20
-              tw-accessibility
-              transition-all
-              duration-300
-            "
-          >
-            Je veux participer !
-          </a>
-        </div>
-      </div>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Si longus, levis dictata sunt. Idem iste, inquam, de voluptate quid sentit? Quis est, qui non oderit</p>
+            <a href="#" class="tel-btn ghost">JE VEUX PARTICIPER ▸</a>
+        </article>
     </div>
-  </div>
 </div>

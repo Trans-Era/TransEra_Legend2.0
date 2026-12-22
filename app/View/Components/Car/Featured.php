@@ -22,7 +22,7 @@ class Featured extends Component
      */
     public function __construct()
     {
-        $this->cars = Car::latest()->take(3)->get();
+        $this->cars = Car::with(['brand', 'modele', 'type'])->latest()->take(3)->get();
     }
 
     /**

@@ -17,7 +17,8 @@ class TypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->text(),
+            'name' => fake()->word(),
+            'description' => fake()->sentence(),
         ];
     }
 }

@@ -1,42 +1,18 @@
 <!DOCTYPE html>
-<html
-    lang="en"
-    x-data="layout()"
-    :class="{
-    'dark': $store.app.isDark,
-    '': !$store.app.isDark
-    }"
-    >
+{{-- Charte noir et rouge : le site est toujours en thème sombre (classe "dark" fixe). --}}
+<html lang="fr" class="dark" x-data="layout()">
     <x-layouts.head />
-    <body class="w-full h-full bg-white dark:bg-muted-900">
-        <!-- prettier-ignore -->
+    <body class="tel w-full h-full">
+        {{-- Écran de chargement (première visite de la session) et fond animé --}}
+        <x-tel.loader />
+        <x-tel.background />
 
-        <!--Site navbar-->
-        <x-navbar.static :brands="$brandsNav" :types="$typesNav"/>
+        <x-tel.navbar :brands="$brandsNav" :types="$typesNav" />
 
-        <main
-        class="relative w-full transition-all duration-300 z-10"
-        >
-            <!--Container-->
-            <div
-                class="
-                w-full
-                min-h-screen
-                mx-auto
-                bg-white
-                dark:bg-muted-900
-                "
-            >
-
-                <!-- Renders the page body -->
-                {{ $slot }}
-            </div>
+        <main class="tel-main">
+            {{ $slot }}
         </main>
 
-        <!--Footer-->
-        <x-layouts.footer />
-
-        <!--Back to top button-->
-        <x-layouts.backtotop />
+        <x-tel.footer />
     </body>
 </html>

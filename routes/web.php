@@ -37,9 +37,10 @@ Route::get('/cars/{car:slug}', \App\Http\Controllers\Car\ShowController::class)-
 
 /*
 | Espace compte (connexion, inscription, dashboard) : désactivé en production
-| depuis la suspension Google, actif uniquement en local et pendant les tests.
+| depuis la suspension Google. Possible uniquement en local et pendant les tests,
+| avec ACCOUNT_ENABLED=true. Sinon, /login annonce que l'espace client arrive.
 */
-if (app()->environment('local', 'testing')) {
+if (config('account.enabled') && app()->environment('local', 'testing')) {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
@@ -61,4 +62,7 @@ if (app()->environment('local', 'testing')) {
             ->middleware('throttle:password')
             ->name('account.password');
     });
+} else {
+    Route::view('/login', 'auth.soon.index')->name('login');
+    Route::redirect('/register', '/login');
 }

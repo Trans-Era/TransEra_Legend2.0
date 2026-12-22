@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Car;
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -21,6 +23,18 @@ class AccountTest extends TestCase
             'email' => 'paul@example.test',
             'password' => 'Secret123',
         ]);
+    }
+
+    public function test_dashboard_shows_the_latest_reservations(): void
+    {
+        $car = Car::factory()->create();
+        Reservation::create(['user_id' => $this->user->id, 'car_id' => $car->id, 'start_date' => '2027-03-10', 'end_date' => '2027-03-14']);
+
+        $this->actingAs($this->user)->get('/dashboard')
+            ->assertOk()
+            ->assertSee($car->name)
+            ->assertSee('10 mars 2027')
+            ->assertSee('Aucune avant-dernière réservation trouvée');
     }
 
     public function test_dashboard_and_account_pages_are_displayed(): void

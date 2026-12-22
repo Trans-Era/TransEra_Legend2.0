@@ -15,12 +15,13 @@ export function vehicle() {
             e.preventDefault()
             let hash = this.getAttribute('href')
             let target = document.querySelector(hash)
-            let headerOffset = 100
-            let elementPosition = target.offsetTop
+            // barre principale (72 px) + barre de la fiche (60 px)
+            let headerOffset = 132
+            let elementPosition = target.getBoundingClientRect().top + window.scrollY
             let offsetPosition = elementPosition - headerOffset
 
             window.scrollTo({
-              top: offsetPosition + 50,
+              top: offsetPosition,
               behavior: 'smooth',
             })
           }

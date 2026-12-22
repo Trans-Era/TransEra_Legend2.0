@@ -4,6 +4,7 @@
 /* Additional styles */
 @import 'swiper/css/bundle';
 @import './additionnal.css';
+@import './tel.css';
 /* @import 'additional-styles/utility-patterns.css'; */
 
 @import 'tailwindcss/utilities';

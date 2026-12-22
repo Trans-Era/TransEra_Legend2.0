@@ -40,19 +40,27 @@ module.exports = {
             stone: {
                 1000: '#0f0d0c',
             },
+            // Charte noir et rouge : gris foncés → noirs, rose → rouge de la marque (#ff2a1f)
             muted: {
                 ...colors.zinc,
-                1000: '#101012',
+                700: '#1f1f1f',
+                800: '#0d0d0d',
+                900: '#050505',
+                1000: '#000000',
             },
-            primary: colors.rose,
+            primary: {
+                50: '#fff1f0', 100: '#ffdedb', 200: '#ffc0bb', 300: '#ff948c', 400: '#ff5a50',
+                500: '#ff2a1f', 600: '#e0170d', 700: '#b80f07', 800: '#8f0f09', 900: '#5e0b06', 950: '#3a0503',
+            },
             info: colors.sky,
             success: colors.teal,
             warning: colors.amber,
             danger: colors.rose,
         },
         fontFamily: {
-            sans: ['Roboto Flex', 'sans-serif'],
-            heading: ['Inter', 'sans-serif'],
+            sans: ['Chakra Petch', 'sans-serif'],
+            heading: ['Chakra Petch', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
         },
         typography: ({ theme }) => ({
             DEFAULT: {

@@ -34,6 +34,28 @@ class LoginTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_background_login_returns_where_to_go(): void
+    {
+        $user = $this->makeUser();
+
+        $this->postJson('/login', ['email' => 'jean@example.test', 'password' => 'Secret123'])
+            ->assertOk()
+            ->assertJson(['redirect' => route('dashboard')]);
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_background_login_failure_returns_the_errors(): void
+    {
+        $this->makeUser();
+
+        $this->postJson('/login', ['email' => 'jean@example.test', 'password' => 'Mauvais123'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['email' => 'Email ou mot de passe incorrect.']);
+
+        $this->assertGuest();
+    }
+
     public function test_email_is_case_and_space_insensitive(): void
     {
         $this->makeUser();

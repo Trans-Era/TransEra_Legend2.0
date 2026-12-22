@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Brand;
+use App\Models\Modele;
+use App\Models\Type;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 /**
@@ -22,6 +24,8 @@ class CarFactory extends Factory
             'description' => fake()->text(),
             'slug' => Str::slug(fake()->sentence(5), '-'),
             'brand_id' => Brand::factory(),
+            'modele_id' => Modele::factory(),
+            'type_id' => Type::factory(),
             'photo' => 'img/car/1/bg1.webp',
             'thumbnail' => 'img/car/1/thumbnail.webp',
             'year' => fake()->numberBetween(2000, 2023),
